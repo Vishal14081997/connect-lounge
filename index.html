@@ -1,5 +1,601 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Connect Lounge</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#100e19;color:#faf7ff;line-height:1.6}header,main,footer{max-width:1100px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;font-size:22px}.brand span{color:#ed91db}a{color:inherit}header a{text-decoration:none;color:#ed91db}.hero{text-align:center;padding:65px 12px;background:radial-gradient(ellipse at top,#48204f,transparent 72%)}.eyebrow{color:#ed91db;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700}h1{font-size:clamp(36px,7vw,68px);line-height:1.1;margin:18px 0}p{color:#c9bfd5}.hero p{max-width:580px;margin:0 auto 28px}.btn,button{display:inline-block;background:linear-gradient(110deg,#a53bb7,#b82e79);color:white;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.service{background:#211a2d;border:1px solid #44344e;border-radius:22px;padding:24px;display:flex;flex-direction:column}.symbol{font-size:32px}.service h3{margin:12px 0 0}.service p{flex:1}.price{font-size:34px;font-weight:800;margin:8px 0 20px}.service button{width:100%}h2{text-align:center;font-size:30px}.info{margin:40px 0;background:#211a2d;border-radius:20px;padding:24px}footer{text-align:center;color:#c9bfd5;border-top:1px solid #44344e;font-size:14px}dialog{background:#211a2d;color:white;border:1px solid #594265;border-radius:22px;width:min(420px,94vw);max-height:90dvh;padding:20px;text-align:center;overflow:auto}dialog::backdrop{background:#000b}.close{float:right;background:transparent;padding:4px 12px;font-size:24px}dialog img{display:block;width:auto;max-width:100%;max-height:43dvh;margin:12px auto;border-radius:8px}dialog h2{margin:8px 0}dialog p{font-size:14px;margin:8px 0}.secondary{display:inline-block;margin:8px;color:#f3a9e7}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}@media(max-width:500px){header,main,footer{padding:16px}.hero{padding:40px 8px}.grid{grid-template-columns:1fr}.brand{font-size:18px}}
-</style></head><body><header><div class="brand">Connect <span>Lounge</span></div><a href="#services">Explore services</a></header><main><section class="hero"><div class="eyebrow">Friendly social experiences</div><h1>Good conversations.<br>Meaningful connections.</h1><p>Choose a friendly conversation, a social meeting or a personalized non-explicit media package. Simple pricing and convenient UPI payments.</p><a class="btn" href="#services">Explore packages</a></section><section id="services"><h2>Choose your experience</h2><div class="grid" id="packages"></div></section><section class="info"><h2>How it works</h2><p>1. Choose a package. 2. Open the payment QR. 3. Enter the displayed amount in your UPI app and verify the recipient before paying. Keep your payment receipt for manual confirmation.</p><p>Services are strictly non-sexual, consensual and subject to availability. In-person meetings take place in public locations by mutual agreement. Payment alone does not confirm a booking.</p></section></main><footer>Connect Lounge · Friendly social services · Manual payment verification</footer><dialog id="payment" aria-labelledby="selected"><button class="close" aria-label="Close payment" onclick="payment.close()">×</button><div class="eyebrow">UPI payment</div><h2 id="selected"></h2><div class="price" id="amount"></div><img src="./payment.jpeg" alt="Provided UPI payment QR code"><a class="secondary" href="./payment.jpeg" download>Save QR code</a><p>Scan using your UPI app and enter the exact amount shown above. Verify the recipient name before paying.</p><p>Payment is not automatically verified on this website.</p><button onclick="payment.close()">Close</button></dialog><script>
-const services=[{name:'Personal Meeting',price:1000,icon:'☕',desc:'A friendly social meeting in a mutually agreed public place.'},{name:'Video Call',price:299,icon:'📹',desc:'A friendly face-to-face online conversation.'},{name:'Voice Call',price:99,icon:'☎',desc:'Enjoy a relaxed and friendly voice conversation.'},{name:'5 Photos + 1 Video',price:49,icon:'📷',desc:'A package of five non-explicit photos and one non-explicit video, shared with consent.'}];const payment=document.getElementById('payment');services.forEach(s=>{const card=document.createElement('article');card.className='service';card.innerHTML=`<div class="symbol" aria-hidden="true">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p><div class="price">₹${s.price.toLocaleString('en-IN')}</div><button type="button">Pay Now</button>`;card.querySelector('button').addEventListener('click',()=>{document.getElementById('selected').textContent=s.name;document.getElementById('amount').textContent='₹'+s.price.toLocaleString('en-IN');payment.showModal()});document.getElementById('packages').append(card)});payment.addEventListener('click',e=>{if(e.target===payment){const r=payment.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)payment.close()}});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connect Lounge</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background: #100e19;
+            color: #faf7ff;
+            line-height: 1.6;
+        }
+
+        header,
+        main,
+        footer {
+            max-width: 1100px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 22px;
+        }
+
+        .brand span {
+            color: #ed91db;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #ed91db;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 12px;
+            background: radial-gradient(ellipse at top, #48204f, transparent 72%);
+        }
+
+        #payment:not([open]) {
+            display: none !important;
+        }
+
+        #qrImage {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            object-fit: contain;
+            margin: 15px auto;
+            border-radius: 12px;
+        }
+
+        .symbol {
+            font-size: 65px;
+            text-align: center;
+            padding: 20px;
+            background: #30213c;
+            border-radius: 15px;
+        }
+
+        #payment::backdrop {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .eyebrow {
+            color: #ed91db;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: clamp(36px, 7vw, 68px);
+            line-height: 1.1;
+            margin: 18px 0;
+        }
+
+        p {
+            color: #c9bfd5;
+        }
+
+        .hero p {
+            max-width: 580px;
+            margin: 0 auto 28px;
+        }
+
+        .btn,
+        button {
+            display: inline-block;
+            background: linear-gradient(110deg, #a53bb7, #b82e79);
+            color: white;
+            border: 0;
+            border-radius: 12px;
+            padding: 13px 22px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .service {
+            background: #211a2d;
+            border: 1px solid #44344e;
+            border-radius: 22px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .symbol {
+            font-size: 32px;
+        }
+
+        .service h3 {
+            margin: 12px 0 0;
+        }
+
+        .service p {
+            flex: 1;
+        }
+
+        .price {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 8px 0 20px;
+        }
+
+        .service button {
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 30px;
+        }
+
+        .info {
+            margin: 40px 0;
+            background: #211a2d;
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        footer {
+            text-align: center;
+            color: #c9bfd5;
+            border-top: 1px solid #44344e;
+            font-size: 14px;
+        }
+
+        dialog {
+            background: #211a2d;
+            color: white;
+            border: 1px solid #594265;
+            border-radius: 22px;
+            width: min(420px, 94vw);
+            max-height: 90dvh;
+            padding: 20px;
+            text-align: center;
+            overflow: auto;
+        }
+
+        dialog::backdrop {
+            background: #000b;
+        }
+
+        .close {
+            float: right;
+            background: transparent;
+            padding: 4px 12px;
+            font-size: 24px;
+        }
+
+        dialog img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            max-height: 43dvh;
+            margin: 12px auto;
+            border-radius: 8px;
+        }
+
+        dialog h2 {
+            margin: 8px 0;
+        }
+
+        dialog p {
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .secondary {
+            display: inline-block;
+            margin: 8px;
+            color: #f3a9e7;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 4px;
+        }
+
+        .language-switch {
+            display: flex;
+            background: #211a2d;
+            border: 1px solid #ed91db;
+            border-radius: 30px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .language-switch button {
+            background: transparent;
+            color: #ed91db;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .language-switch button.active {
+            background: linear-gradient(110deg, #a53bb7, #b82e79);
+            color: white;
+        }
+
+        #language {
+            background: #211a2d;
+            color: white;
+            padding: 10px 15px;
+            border: 1px solid #ed91db;
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 850px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 24px;
+            margin-bottom: 25px;
+        }
+
+        .service-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 15px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .service {
+            overflow: hidden;
+            min-width: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .service:hover {
+            transform: translateY(-5px);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        #payment:not([open]) {
+            display: none !important;
+        }
+
+        #payment[open] {
+            display: block;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            margin: 0;
+        }
+
+
+        #payment::backdrop {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        @media (max-width: 992px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-image {
+                height: 280px;
+            }
+
+            header {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-image {
+                height: 220px;
+            }
+
+            #language {
+                padding: 8px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            header,
+            main,
+            footer {
+                padding: 16px;
+            }
+
+            .hero {
+                padding: 40px 8px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">Connect <span>Lounge</span></div>
+        <!-- <a href="#services">Explore services</a> -->
+        <div class="language-switch">
+            <button id="enBtn" onclick="changeLanguage('en')">
+                English
+            </button>
+
+            <button id="hiBtn" onclick="changeLanguage('hi')">
+                हिंदी
+            </button>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="eyebrow" id="heroTag">Friendly social experiences</div>
+
+            <h1 id="heroTitle">Good conversations. Meaningful connections.</h1>
+
+            <p id="heroDesc">
+                Meet someone new, enjoy friendly conversations and spend quality time
+                together.
+            </p>
+
+            <a class="btn" href="#services" id="heroBtn"> Explore packages </a>
+        </section>
+
+        <section id="services">
+            <h2>Choose your experience</h2>
+            <div class="grid" id="packages"></div>
+        </section>
+
+        <section class="info">
+            <h2 id="howTitle">How It Works</h2>
+
+            <p id="step1">1. Choose your preferred service package.</p>
+
+            <p id="step2">2. Click on Pay Now to open the payment QR code.</p>
+
+            <p id="step3">3. Complete the payment using any UPI application.</p>
+
+            <p id="step4">
+                4. After successful payment verification, you will be
+                redirected to our WhatsApp, where you can contact us
+                directly to discuss further details.
+            </p>
+        </section>
+    </main>
+    <footer>
+        Connect Lounge · Friendly social services · Manual payment verification
+    </footer>
+    <dialog id="payment" aria-labelledby="selected">
+
+        <button class="close" onclick="payment.close()">
+            ×
+        </button>
+
+        <div class="eyebrow">UPI Payment</div>
+
+        <h2 id="selected"></h2>
+
+        <div class="price" id="amount"></div>
+
+        <img id="qrImage" alt="Payment QR Code">
+
+        <a class="secondary" id="downloadQR" download>
+            Save QR Code
+        </a>
+
+        <p>
+            Scan the QR code using PhonePe, Google Pay
+            or Paytm. Verify the recipient and amount
+            before completing your payment.
+        </p>
+
+        <p>Payment verification is manual.</p>
+
+        <button onclick="payment.close()">Close</button>
+
+    </dialog>
+    <script>
+        const services = [
+            {
+                name: "Real Meet",
+                price: 999,
+                icon: "☕",
+                qr: "./img/999.jpeg",
+                desc: "A friendly social meeting in a mutually agreed public place."
+            },
+            {
+                name: "Video Call",
+                price: 399,
+                icon: "📹",
+                qr: "./img/399.jpeg",
+                desc: "A friendly face-to-face online conversation."
+            },
+            {
+                name: "Voice Call",
+                price: 199,
+                icon: "📞",
+                qr: "./img/199.jpeg",
+                desc: "Enjoy a relaxed and friendly voice conversation."
+            },
+            {
+                name: "5 Photos + 1 Video",
+                price: 49,
+                icon: "📷",
+                qr: "./img/49.jpeg",
+                desc: "Five non-explicit photos and one non-explicit video, shared with consent."
+            }
+        ];
+        const payment = document.getElementById("payment");
+        const qrImage = document.getElementById("qrImage");
+        const downloadQR = document.getElementById("downloadQR");
+
+        services.forEach((s) => {
+
+            const card = document.createElement("article");
+
+            card.className = "service";
+
+            card.innerHTML = `
+        <div class="symbol">${s.icon}</div>
+
+        <h3>${s.name}</h3>
+
+        <p>${s.desc}</p>
+
+        <div class="price">
+            ₹${s.price.toLocaleString("en-IN")}
+        </div>
+
+        <button type="button">Pay Now</button>
+    `;
+
+            card.querySelector("button").addEventListener("click", () => {
+
+                document.getElementById("selected").textContent = s.name;
+
+                document.getElementById("amount").textContent =
+                    "₹" + s.price.toLocaleString("en-IN");
+
+                qrImage.src = s.qr;
+
+                downloadQR.href = s.qr;
+
+                payment.showModal();
+
+            });
+
+            document.getElementById("packages").append(card);
+
+        });
+
+        payment.addEventListener("click", (e) => {
+            if (e.target === payment) {
+                const r = payment.getBoundingClientRect();
+                if (
+                    e.clientX < r.left ||
+                    e.clientX > r.right ||
+                    e.clientY < r.top ||
+                    e.clientY > r.bottom
+                )
+                    payment.close();
+            }
+        });
+
+        const translations = {
+            en: {
+                heroTag: "Meet · Connect · Enjoy",
+                heroTitle: "A Beautiful Connection Starts Here",
+                heroDesc:
+                    "Meet someone new, enjoy friendly conversations and spend quality time together.",
+                heroBtn: "Explore Packages",
+
+                howTitle: "How It Works",
+                step1: "1. Choose your preferred service package.",
+                step2: "2. Click on Pay Now to open the payment QR code.",
+                step3: "3. Complete the payment using any UPI application.",
+                step4: "4. After successful payment verification, you will be automatically redirected to our WhatsApp, and our contact number will be available to you."
+            },
+
+            hi: {
+                heroTag: "मिलें · बातें करें · आनंद लें",
+                heroTitle: "एक खूबसूरत मुलाकात की शुरुआत",
+                heroDesc:
+                    "नए लोगों से मिलें, खुलकर बातें करें और साथ में यादगार समय बिताएं।",
+                heroBtn: "हमारी सेवाएं देखें",
+
+                howTitle: "यह कैसे काम करता है?",
+                step1: "1. अपनी पसंद का सर्विस पैकेज चुनें।",
+                step2: "2. पेमेंट QR कोड खोलने के लिए Pay Now पर क्लिक करें।",
+                step3: "3. किसी भी UPI ऐप से भुगतान करें।",
+                step4: "4. भुगतान सफल होने और वेरिफिकेशन के बाद आप अपने आप हमारे WhatsApp पर पहुंच जाएंगे और हमारा संपर्क नंबर भी आपको मिल जाएगा।"
+            },
+        };
+
+        function changeLanguage(lang) {
+            const data = translations[lang];
+
+            Object.keys(data).forEach((key) => {
+                const element = document.getElementById(key);
+
+                if (element) {
+                    element.textContent = data[key];
+                }
+            });
+
+            document.documentElement.lang = lang;
+
+            localStorage.setItem("language", lang);
+
+            document.getElementById("enBtn")
+                .classList.toggle("active", lang === "en");
+
+            document.getElementById("hiBtn")
+                .classList.toggle("active", lang === "hi");
+        }
+        const savedLanguage = localStorage.getItem("language") || "en";
+        changeLanguage(savedLanguage);
+
+    </script>
+</body>
+
+</html>
