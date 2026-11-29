@@ -312,6 +312,33 @@
             margin: 0;
         }
 
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            padding: 5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ed91db, #a53bb7);
+            box-shadow: 0 0 30px rgba(237, 145, 219, 0.4);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            display: block;
+            border: 4px solid #211a2d;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 576px) {
+            .profile-photo {
+                width: 140px;
+                height: 140px;
+            }
+        }
 
         #payment::backdrop {
             background: rgba(0, 0, 0, 0.8);
@@ -389,6 +416,9 @@
     </header>
     <main>
         <section class="hero">
+            <div class="profile-photo">
+                <img src="./img/profile.jpeg" alt="Profile Photo">
+            </div>
             <div class="eyebrow" id="heroTag">Friendly social experiences</div>
 
             <h1 id="heroTitle">Good conversations. Meaningful connections.</h1>
