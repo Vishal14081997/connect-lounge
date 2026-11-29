@@ -398,6 +398,47 @@
 
         }
     </style>
+    <style>
+        .profile-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto 30px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    justify-content: center;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.profile-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .profile-gallery {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        gap: 20px;
+    }
+
+    .profile-photo {
+        height: 280px;
+    }
+}
+    </style>
 </head>
 
 <body>
@@ -416,9 +457,16 @@
     </header>
     <main>
         <section class="hero">
-            <div class="profile-photo">
-                <img src="./img/profile.jpeg" alt="Profile Photo">
+            <div class="profile-gallery">
+                <div class="profile-photo">
+                    <img src="./img/image4.jpeg" alt="Profile Photo 3">
+                </div>
+
+                <div class="profile-photo">
+                    <img src="./img/image2.jpeg" alt="Profile Photo 4">
+                </div>
             </div>
+
             <div class="eyebrow" id="heroTag">Friendly social experiences</div>
 
             <h1 id="heroTitle">Good conversations. Meaningful connections.</h1>
@@ -428,13 +476,14 @@
                 together.
             </p>
 
-            <a class="btn" href="#services" id="heroBtn"> Explore packages </a>
+            <a class="btn" href="#services" id="heroBtn">Explore packages</a>
         </section>
 
         <section id="services">
             <h2>Choose your experience</h2>
             <div class="grid" id="packages"></div>
         </section>
+
 
         <section class="info">
             <h2 id="howTitle">How It Works</h2>
@@ -450,6 +499,28 @@
                 redirected to our WhatsApp, where you can contact us
                 directly to discuss further details.
             </p>
+        </section>
+        <section class="hero">
+            <div class="profile-gallery">
+                <div class="profile-photo">
+                    <img src="./img/image3.jpeg" alt="Profile Photo 1">
+                </div>
+
+                <div class="profile-photo">
+                    <img src="./img/image7.jpeg" alt="Profile Photo 2">
+                </div>
+            </div>
+
+            <div class="eyebrow" id="heroTag">Friendly social experiences</div>
+
+            <h1 id="heroTitle">Good conversations. Meaningful connections.</h1>
+
+            <p id="heroDesc">
+                Meet someone new, enjoy friendly conversations and spend quality time
+                together.
+            </p>
+
+            <a class="btn" href="#services" id="heroBtn">Explore packages</a>
         </section>
     </main>
     <footer>
