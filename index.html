@@ -318,6 +318,18 @@
       color: var(--pink)
     }
 
+    .upi-pay-button {
+      display: block;
+      width: 100%;
+      margin: 14px auto 8px;
+      text-decoration: none;
+    }
+
+    .upi-pay-button:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 3px;
+    }
+
     .small {
       font-size: 13px;
       color: var(--muted)
@@ -538,7 +550,7 @@
             data-hi="पुरुष कम्पैनियन की प्रोफ़ाइल देखें और दोस्ताना कॉफी, फिल्म, सार्वजनिक कार्यक्रम या ऑनलाइन बातचीत के लिए अनुरोध करें। बुकिंग से पहले उपलब्धता और विवरण तय करें।">
             Browse male companion profiles and request a friendly coffee, movie, public event or online conversation.
             Check availability and agree on details before booking.</p>
-            <p class="price" style="font-size:22px">Start from : ₹999</p>
+          <p class="price" style="font-size:22px">Start from : ₹999</p>
           <button type="button" class="btn" style="width:100%" onclick="openPayment('Rent a Boyfriend')">I want to rent
             a boyfriend</button>
         </article>
@@ -564,7 +576,7 @@
             data-hi="महिला कम्पैनियन की प्रोफ़ाइल देखें और दोस्ताना कॉफी, फिल्म, सार्वजनिक कार्यक्रम या ऑनलाइन बातचीत के लिए अनुरोध करें। बुकिंग से पहले उपलब्धता और विवरण तय करें।">
             Browse female companion profiles and request a friendly coffee, movie, public event or online conversation.
             Check availability and agree on details before booking.</p>
-            <p class="price" style="font-size:22px">Start from : ₹999</p>
+          <p class="price" style="font-size:22px">Start from : ₹999</p>
           <button type="button" class="btn" style="width:100%" onclick="openPayment('Rent a Girlfriend')">I want to rent
             a girlfriend</button>
         </article>
@@ -774,8 +786,12 @@
       onerror="document.getElementById('qrError').hidden=false">
     <p class="small" id="qrError" hidden>QR image missing. Check the configured image path.</p>
     <a class="secondary" id="downloadQR" href="./img/399.jpeg" download>Save QR Code</a>
-    <p class="small">Scan the QR, verify the recipient and amount, then upload your payment screenshot. Uploading does
-      not confirm payment.</p>
+    <a id="upiPayButton" class="btn upi-pay-button" href="#" role="button">
+      <span aria-hidden="true">▣</span> Pay with UPI App
+    </a>
+    <p class="small" id="upiHelp">On a phone, tap the button to open an installed UPI app such as PhonePe, Google Pay,
+      Paytm or BHIM. On a computer, scan the QR code with your phone.</p>
+    <p class="small">Verify the recipient and amount before paying. Uploading a screenshot does not confirm payment.</p>
     <form id="paymentForm" style="text-align:left;display:grid;gap:12px">
       <label for="mobile">Mobile number (India)</label>
       <input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10"
@@ -818,7 +834,13 @@
   <script>
     // IMPORTANT: Set this to your real backend endpoint before deployment.
     // The API must accept multipart/form-data fields: mobile, serviceName, paymentScreenshot.
-    const PAYMENT_API_URL = "https://razor.shivani21sharma.shop/api/payments/submit"; // e.g. "https://your-domain.com/api/payment-requests"
+    const PAYMENT_API_URL = "https://razor.shivani21sharma.shop/api/payments/submit";
+
+    // IMPORTANT: Replace this placeholder with the UPI ID that receives payments.
+    // Example format: merchantname@bank
+    const UPI_ID = "rzpshivani21sharma621362.rzp@ypbiz";
+    const UPI_MERCHANT_NAME = "Connect Lounge";
+
     const REQUESTS = {
       "Offer Boyfriend Companionship": { price: 399, qr: "./img/399.jpeg" },
       "Offer Girlfriend Companionship": { price: 399, qr: "./img/399.jpeg" },
@@ -865,8 +887,36 @@
       document.getElementById("qrImage").src = config.qr;
       document.getElementById("qrError").hidden = true;
       document.getElementById("downloadQR").href = config.qr;
+
+      // Create a UPI deep link with the selected service and exact amount.
+      // Compatible phones can pass this link to an installed UPI app.
+      const upiParams = new URLSearchParams({
+        pa: UPI_ID,
+        pn: UPI_MERCHANT_NAME,
+        am: String(config.price),
+        cu: "INR",
+        tn: "Connect Lounge - " + serviceName
+      });
+      const upiPayButton = document.getElementById("upiPayButton");
+      upiPayButton.href = "upi://pay?" + upiParams.toString();
+      upiPayButton.setAttribute("aria-label", `Pay ₹${config.price} for ${serviceName} using a UPI app`);
+      document.getElementById("upiHelp").textContent =
+        UPI_ID === "YOUR_UPI_ID@BANK"
+          ? "Set your real UPI ID in the UPI_ID constant before accepting payments."
+          : "On a phone, tap Pay with UPI App to open an installed UPI app. On a computer, scan the QR code with your phone.";
+
       payment.showModal();
     }
+
+    // Keep the UPI app launch as a direct user click. This is required by many browsers.
+    document.getElementById("upiPayButton").addEventListener("click", (event) => {
+      if (!UPI_ID || UPI_ID === "YOUR_UPI_ID@BANK" || !UPI_ID.includes("@")) {
+        event.preventDefault();
+        document.getElementById("upiHelp").textContent =
+          "UPI payment is not configured yet. Replace YOUR_UPI_ID@BANK with your real UPI ID in the frontend code.";
+      }
+    });
+
     document.getElementById("paymentForm").addEventListener("submit", async (event) => {
       event.preventDefault();
       const status = document.getElementById("paymentStatus");
