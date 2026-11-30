@@ -792,10 +792,13 @@
     <p class="small" id="upiHelp">On a phone, tap the button to open an installed UPI app such as PhonePe, Google Pay,
       Paytm or BHIM. On a computer, scan the QR code with your phone.</p>
     <p class="small">Verify the recipient and amount before paying. Uploading a screenshot does not confirm payment.</p>
-    <form id="paymentForm" style="text-align:left;display:grid;gap:12px">
+    <p class="small privacy-note">🔒 Your mobile number and payment screenshot are used only to process this request. Do not enter payment details on a page that your browser marks as Not secure.</p>
+    <form id="paymentForm" style="text-align:left;display:grid;gap:12px" autocomplete="off">
       <label for="mobile">Mobile number (India)</label>
-      <input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10"
-        maxlength="10" placeholder="10-digit mobile number" required>
+      <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="off"
+        autocapitalize="off" spellcheck="false" pattern="[6-9][0-9]{9}" minlength="10"
+        maxlength="10" placeholder="Enter 10-digit mobile number" aria-describedby="mobileHelp" required>
+      <p id="mobileHelp" class="small">Enter 10 digits only. Your number will not be saved in this browser.</p>
       <label for="paymentScreenshot">Payment screenshot (JPG, PNG or WebP, max 5 MB)</label>
       <input id="paymentScreenshot" name="paymentScreenshot" type="file" accept="image/jpeg,image/png,image/webp"
         required>
@@ -821,6 +824,24 @@
       font-size: 13px
     }
 
+    #paymentForm input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px #ed91db33;
+      outline: none;
+    }
+
+    #paymentForm input:invalid:not(:placeholder-shown) {
+      border-color: #d98a8a;
+    }
+
+    .privacy-note {
+      text-align: left;
+      background: #2a2033;
+      border: 1px solid #76517c;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
     #paymentForm label {
       font-weight: 650
     }
@@ -834,6 +855,7 @@
   <script>
     // IMPORTANT: Set this to your real backend endpoint before deployment.
     // The API must accept multipart/form-data fields: mobile, serviceName, paymentScreenshot.
+    // This API already uses HTTPS. The website itself must also be deployed on HTTPS.
     const PAYMENT_API_URL = "https://razor.shivani21sharma.shop/api/payments/submit";
 
     // IMPORTANT: Replace this placeholder with the UPI ID that receives payments.
@@ -895,7 +917,7 @@
         pn: UPI_MERCHANT_NAME,
         am: String(config.price),
         cu: "INR",
-        tn: "Connect Lounge - " + "service"
+        tn: "Connect Lounge - " + serviceName
       });
       const upiPayButton = document.getElementById("upiPayButton");
       upiPayButton.href = "upi://pay?" + upiParams.toString();
@@ -917,10 +939,27 @@
       }
     });
 
+    // Accept digits only in the Indian mobile number field.
+    const mobileInput = document.getElementById("mobile");
+    mobileInput.addEventListener("input", () => {
+      const digits = mobileInput.value.replace(/\D/g, "").slice(0, 10);
+      if (mobileInput.value !== digits) mobileInput.value = digits;
+    });
+
+    // Never transmit mobile numbers or screenshots from an insecure public origin.
+    function isSecurePaymentPage() {
+      const localDevelopment = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      return location.protocol === "https:" || localDevelopment;
+    }
+
     document.getElementById("paymentForm").addEventListener("submit", async (event) => {
       event.preventDefault();
       const status = document.getElementById("paymentStatus");
       const button = document.getElementById("submitPayment");
+      if (!isSecurePaymentPage()) {
+        status.textContent = "For your safety, payment details can only be submitted from the HTTPS version of this website. Open the secure https:// address or contact the website administrator.";
+        return;
+      }
       const mobile = document.getElementById("mobile").value.trim();
       const screenshot = document.getElementById("paymentScreenshot").files[0];
       if (!/^[6-9]\d{9}$/.test(mobile)) { status.textContent = "Enter a valid 10-digit Indian mobile number."; return }
