@@ -895,13 +895,13 @@
         pn: UPI_MERCHANT_NAME,
         am: String(config.price),
         cu: "INR",
-        tn: "Connect Lounge - " + serviceName
+        tn: "Connect Lounge - " + "service"
       });
       const upiPayButton = document.getElementById("upiPayButton");
       upiPayButton.href = "upi://pay?" + upiParams.toString();
       upiPayButton.setAttribute("aria-label", `Pay ₹${config.price} for ${serviceName} using a UPI app`);
       document.getElementById("upiHelp").textContent =
-        UPI_ID === "YOUR_UPI_ID@BANK"
+        UPI_ID === "rzpshivani21sharma621362.rzp@ypbiz"
           ? "Set your real UPI ID in the UPI_ID constant before accepting payments."
           : "On a phone, tap Pay with UPI App to open an installed UPI app. On a computer, scan the QR code with your phone.";
 
@@ -910,10 +910,10 @@
 
     // Keep the UPI app launch as a direct user click. This is required by many browsers.
     document.getElementById("upiPayButton").addEventListener("click", (event) => {
-      if (!UPI_ID || UPI_ID === "YOUR_UPI_ID@BANK" || !UPI_ID.includes("@")) {
+      if (!UPI_ID || UPI_ID === "rzpshivani21sharma621362.rzp@ypbiz" || !UPI_ID.includes("@")) {
         event.preventDefault();
         document.getElementById("upiHelp").textContent =
-          "UPI payment is not configured yet. Replace YOUR_UPI_ID@BANK with your real UPI ID in the frontend code.";
+          "UPI payment is not configured yet. Replace rzpshivani21sharma621362.rzp@ypbiz with your real UPI ID in the frontend code.";
       }
     });
 
