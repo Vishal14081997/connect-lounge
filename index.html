@@ -910,10 +910,10 @@
 
     // Keep the UPI app launch as a direct user click. This is required by many browsers.
     document.getElementById("upiPayButton").addEventListener("click", (event) => {
-      if (!UPI_ID || UPI_ID === "rzpshivani21sharma621362.rzp@ypbiz" || !UPI_ID.includes("@")) {
+      if (!UPI_ID || UPI_ID === "YOUR_UPI_ID@BANK" || !UPI_ID.includes("@")) {
         event.preventDefault();
         document.getElementById("upiHelp").textContent =
-          "UPI payment is not configured yet. Replace rzpshivani21sharma621362.rzp@ypbiz with your real UPI ID in the frontend code.";
+          "UPI payment is not configured yet. Replace YOUR_UPI_ID@BANK with your real UPI ID in the frontend code.";
       }
     });
 
