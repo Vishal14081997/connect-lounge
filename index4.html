@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e19">
+  <title>Connect Lounge | Rent a Boyfriend & Girlfriend</title>
+  <style>
+    :root {
+      --bg: #100e19;
+      --panel: #211a2d;
+      --panel2: #2b2038;
+      --line: #493653;
+      --pink: #ed91db;
+      --muted: #c9bfd5;
+      --white: #fff
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #faf7ff;
+      font-family: system-ui, sans-serif;
+      line-height: 1.6
+    }
+
+    header,
+    main,
+    footer {
+      max-width: 1150px;
+      margin: auto;
+      padding: 22px
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: 850
+    }
+
+    .brand span,
+    .eyebrow {
+      color: var(--pink)
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap
+    }
+
+    nav a,
+    header a {
+      color: var(--pink);
+      text-decoration: none;
+      font-weight: 650
+    }
+
+    .language-switch {
+      display: flex;
+      gap: 5px;
+      padding: 4px;
+      border: 1px solid var(--pink);
+      border-radius: 30px
+    }
+
+    .language-switch button {
+      background: transparent;
+      color: var(--pink);
+      padding: 7px 13px;
+      border-radius: 24px
+    }
+
+    .language-switch button.active {
+      background: linear-gradient(110deg, #a53bb7, #b82e79);
+      color: white
+    }
+
+    button,
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 19px;
+      background: linear-gradient(110deg, #a53bb7, #b82e79);
+      color: white;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 3px
+    }
+
+    .hero {
+      text-align: center;
+      padding: 65px 16px;
+      background: radial-gradient(ellipse at top, #48204f, transparent 72%)
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 7vw, 66px);
+      line-height: 1.08;
+      margin: 15px auto;
+      max-width: 850px
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 25px;
+      color: var(--muted)
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 800
+    }
+
+    .hero-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 690px;
+      margin: 0 auto 28px
+    }
+
+    .hero-gallery img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      border-radius: 18px
+    }
+
+    section {
+      margin: 42px 0
+    }
+
+    h2 {
+      text-align: center;
+      font-size: clamp(25px, 4vw, 34px);
+      margin: 0 0 22px
+    }
+
+    .sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 720px;
+      margin: -10px auto 25px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      min-width: 0
+    }
+
+    .card h3 {
+      margin: 8px 0
+    }
+
+    .card p,
+    .muted {
+      color: var(--muted)
+    }
+
+    .icon {
+      font-size: 35px
+    }
+
+    .price {
+      font-size: 30px;
+      font-weight: 850;
+      margin: 12px 0
+    }
+
+    .card button {
+      width: 100%;
+      margin-top: 10px
+    }
+
+    .info {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px
+    }
+
+    .info h2 {
+      text-align: left
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    .step {
+      background: var(--panel2);
+      padding: 16px;
+      border-radius: 14px
+    }
+
+    .step b {
+      color: var(--pink)
+    }
+
+    .callout {
+      border-left: 4px solid var(--pink);
+      padding: 12px 16px;
+      background: #2a2033;
+      border-radius: 8px;
+      color: var(--muted)
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px
+    }
+
+    ul {
+      padding-left: 22px;
+      color: var(--muted)
+    }
+
+    li {
+      margin: 8px 0
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid #76517c;
+      border-radius: 30px;
+      padding: 4px 10px;
+      color: var(--pink);
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      margin-top: 45px
+    }
+
+    dialog {
+      background: var(--panel);
+      color: white;
+      border: 1px solid #594265;
+      border-radius: 20px;
+      width: min(440px, 94vw);
+      max-height: 90dvh;
+      padding: 22px;
+      text-align: center;
+      overflow: auto
+    }
+
+    dialog::backdrop {
+      background: #000c;
+      backdrop-filter: blur(4px)
+    }
+
+    dialog img {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      max-height: 42dvh;
+      object-fit: contain;
+      margin: 14px auto;
+      border-radius: 10px
+    }
+
+    .close {
+      float: right;
+      background: transparent;
+      font-size: 24px;
+      padding: 2px 10px
+    }
+
+    .secondary {
+      color: var(--pink)
+    }
+
+    .upi-pay-button {
+      display: block;
+      width: 100%;
+      margin: 14px auto 8px;
+      text-decoration: none;
+    }
+
+    .upi-pay-button:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 3px;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    @media(max-width:850px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media(max-width:600px) {
+
+      header,
+      main,
+      footer {
+        padding: 15px
+      }
+
+      .grid,
+      .two-col,
+      .steps {
+        grid-template-columns: 1fr
+      }
+
+      .hero {
+        padding: 42px 8px
+      }
+
+      .hero-gallery {
+        gap: 10px
+      }
+
+      .hero-gallery img {
+        height: 190px
+      }
+
+      nav {
+        order: 3;
+        width: 100%;
+        justify-content: center
+      }
+
+      .brand {
+        font-size: 19px
+      }
+    }
+
+    .language-picker select {
+      background: #211a2d;
+      color: #fff;
+      border: 1px solid var(--pink);
+      border-radius: 10px;
+      padding: 10px 34px 10px 12px;
+      font: inherit;
+      max-width: 230px;
+      cursor: pointer
+    }
+
+    .language-picker option {
+      background: #211a2d;
+      color: #fff
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0
+    }
+
+    .translate-widget {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden
+    }
+
+    .goog-te-banner-frame,
+    .skiptranslate iframe {
+      display: none !important
+    }
+
+    body {
+      top: 0 !important
+    }
+
+    .companion-choice {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin: 28px auto 8px;
+      max-width: 900px;
+      text-align: left
+    }
+
+    .companion-box {
+      background: linear-gradient(145deg, #2b2038, #211a2d);
+      border: 1px solid #76517c;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 35px #0003
+    }
+
+    .companion-box .choice-icon {
+      font-size: 38px
+    }
+
+    .companion-box h3 {
+      font-size: 23px;
+      margin: 8px 0
+    }
+
+    .companion-box p {
+      color: var(--muted);
+      min-height: 52px
+    }
+
+    .companion-box a {
+      display: block;
+      margin-top: 14px
+    }
+
+    @media(max-width:600px) {
+      .companion-choice {
+        grid-template-columns: 1fr
+      }
+
+      .language-picker select {
+        max-width: 190px;
+        padding: 9px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">Connect <span>Lounge</span></div>
+    <nav aria-label="Main navigation">
+      <a href="#experiences" data-en="Experiences" data-hi="अनुभव">Experiences</a>
+      <a href="#how" data-en="How it works" data-hi="कैसे काम करता है">How it works</a>
+      <a href="#earn" data-en="Earn as a companion" data-hi="कम्पैनियन बनकर कमाएं">Earn as a companion</a>
+      <a href="#safety" data-en="Safety" data-hi="सुरक्षा">Safety</a>
+    </nav>
+    <label class="language-picker">
+      <span class="sr-only">Choose website language</span>
+      <select id="languageSelect" aria-label="Choose website language" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="as">অসমীয়া — Assamese</option>
+        <option value="bn">বাংলা — Bengali</option>
+        <option value="brx">बड़ो — Bodo</option>
+        <option value="doi">डोगरी — Dogri</option>
+        <option value="gu">ગુજરાતી — Gujarati</option>
+        <option value="hi">हिन्दी — Hindi</option>
+        <option value="kn">ಕನ್ನಡ — Kannada</option>
+        <option value="ks">کٲشُر — Kashmiri</option>
+        <option value="kok">कोंकणी — Konkani</option>
+        <option value="mai">मैथिली — Maithili</option>
+        <option value="ml">മലയാളം — Malayalam</option>
+        <option value="mni-Mtei">মৈতৈলোন্ — Manipuri (Meitei)</option>
+        <option value="mr">मराठी — Marathi</option>
+        <option value="ne">नेपाली — Nepali</option>
+        <option value="or">ଓଡ଼ିଆ — Odia</option>
+        <option value="pa">ਪੰਜਾਬੀ — Punjabi</option>
+        <option value="sa">संस्कृतम् — Sanskrit</option>
+        <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ — Santali</option>
+        <option value="sd">سنڌي — Sindhi</option>
+        <option value="ta">தமிழ் — Tamil</option>
+        <option value="te">తెలుగు — Telugu</option>
+        <option value="ur">اردو — Urdu</option>
+      </select>
+    </label>
+    <div id="google_translate_element" class="translate-widget" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-gallery">
+        <img src="./img/image2.jpeg" alt="Friendly social gathering">
+        <img src="./img/image7.jpeg" alt="People enjoying a conversation">
+      </div>
+      <div class="eyebrow" data-en="Meet · Connect · Enjoy" data-hi="मिलें · जुड़ें · अच्छा समय बिताएं">Meet · Connect ·
+        Enjoy</div>
+      <h1 data-en="Good company. Great conversations. Your choice." data-hi="अच्छी संगत, शानदार बातचीत — आपकी पसंद।">
+        Good company. Great conversations. Your choice.</h1>
+      <p data-en="Want to rent a boyfriend or girlfriend for friendly social companionship? Or become a companion and earn money by offering your time? Connect Lounge brings both sides together for respectful, non-sexual experiences."
+        data-hi="क्या आप दोस्ताना सामाजिक संगत के लिए बॉयफ्रेंड या गर्लफ्रेंड बुक करना चाहते हैं? या कम्पैनियन बनकर अपनी सेवाएं देकर कमाई करना चाहते हैं? Connect Lounge दोनों को सम्मानजनक, गैर-यौन अनुभवों के लिए जोड़ता है।">
+        Want to rent a boyfriend or girlfriend for friendly social companionship? Or become a companion and earn money
+        by offering your time? Connect Lounge brings both sides together for respectful, non-sexual experiences.</p>
+      <a class="btn" href="#experiences" data-en="Explore experiences" data-hi="अनुभव देखें">Explore experiences</a>
+      <p class="small" data-en="Adults 18+ only · Social companionship only · No sexual services"
+        data-hi="केवल 18+ वयस्क · केवल सामाजिक संगत · कोई यौन सेवा नहीं">Adults 18+ only · Social companionship only ·
+        No sexual services</p>
+    </section>
+
+    <section id="companion-types" aria-labelledby="companionTypesTitle">
+      <h2 id="companionTypesTitle" data-en="What would you like to do?" data-hi="आप क्या करना चाहते हैं?">What would you
+        like to do?</h2>
+      <p class="sub"
+        data-en="You can book a companion for yourself, or register as a companion and earn from eligible bookings. Choose your path below."
+        data-hi="आप अपने लिए कम्पैनियन बुक कर सकते हैं या कम्पैनियन के रूप में रजिस्टर करके योग्य बुकिंग से कमाई कर सकते हैं। नीचे अपना विकल्प चुनें।">
+        You can book a companion for yourself, or register as a companion and earn from eligible bookings. Choose your
+        path below.</p>
+      <div class="companion-choice">
+        <article class="companion-box">
+          <div class="choice-icon" aria-hidden="true">🤵</div>
+          <span class="badge" data-en="For customers" data-hi="ग्राहकों के लिए">For customers</span>
+          <h3 data-en="Rent a Boyfriend" data-hi="बॉयफ्रेंड किराये पर लें">Rent a Boyfriend</h3>
+          <p data-en="Browse male companion profiles and request a friendly coffee, movie, public event or online conversation. Check availability and agree on details before booking."
+            data-hi="पुरुष कम्पैनियन की प्रोफ़ाइल देखें और दोस्ताना कॉफी, फिल्म, सार्वजनिक कार्यक्रम या ऑनलाइन बातचीत के लिए अनुरोध करें। बुकिंग से पहले उपलब्धता और विवरण तय करें।">
+            Browse male companion profiles and request a friendly coffee, movie, public event or online conversation.
+            Check availability and agree on details before booking.</p>
+          <p class="price" style="font-size:22px">Start from : ₹999</p>
+          <button type="button" class="btn" style="width:100%" onclick="openPayment('Rent a Boyfriend')">I want to rent
+            a boyfriend</button>
+        </article>
+        <article class="companion-box">
+          <div class="choice-icon" aria-hidden="true">💼</div>
+          <span class="badge" data-en="For service providers" data-hi="सेवा देने वालों के लिए">For service
+            providers</span>
+          <h3 data-en="Offer Boyfriend Companionship" data-hi="बॉयफ्रेंड कम्पैनियन सेवा दें">Offer Boyfriend
+            Companionship</h3>
+          <p data-en="Register as a male companion, create your profile, set your availability and rates, accept suitable bookings and earn money for completed companionship sessions."
+            data-hi="पुरुष कम्पैनियन के रूप में रजिस्टर करें, प्रोफ़ाइल बनाएं, उपलब्धता और दरें तय करें, उपयुक्त बुकिंग स्वीकार करें और पूरी हुई संगत सेवाओं से कमाई करें।">
+            Register as a male companion, create your profile, set your availability and rates, accept suitable bookings
+            and earn money for completed companionship sessions.</p>
+          <p class="price" style="font-size:22px">Guidance fee: ₹399</p>
+          <button type="button" class="btn" style="width:100%" onclick="openPayment('Offer Boyfriend Companionship')">I
+            want to offer boyfriend service</button>
+        </article>
+        <article class="companion-box">
+          <div class="choice-icon" aria-hidden="true">👩</div>
+          <span class="badge" data-en="For customers" data-hi="ग्राहकों के लिए">For customers</span>
+          <h3 data-en="Rent a Girlfriend" data-hi="गर्लफ्रेंड किराये पर लें">Rent a Girlfriend</h3>
+          <p data-en="Browse female companion profiles and request a friendly coffee, movie, public event or online conversation. Check availability and agree on details before booking."
+            data-hi="महिला कम्पैनियन की प्रोफ़ाइल देखें और दोस्ताना कॉफी, फिल्म, सार्वजनिक कार्यक्रम या ऑनलाइन बातचीत के लिए अनुरोध करें। बुकिंग से पहले उपलब्धता और विवरण तय करें।">
+            Browse female companion profiles and request a friendly coffee, movie, public event or online conversation.
+            Check availability and agree on details before booking.</p>
+          <p class="price" style="font-size:22px">Start from : ₹999</p>
+          <button type="button" class="btn" style="width:100%" onclick="openPayment('Rent a Girlfriend')">I want to rent
+            a girlfriend</button>
+        </article>
+        <article class="companion-box">
+          <div class="choice-icon" aria-hidden="true">💼</div>
+          <span class="badge" data-en="For service providers" data-hi="सेवा देने वालों के लिए">For service
+            providers</span>
+          <h3 data-en="Offer Girlfriend Companionship" data-hi="गर्लफ्रेंड कम्पैनियन सेवा दें">Offer Girlfriend
+            Companionship</h3>
+          <p data-en="Register as a female companion, create your profile, set your availability and rates, accept suitable bookings and earn money for completed companionship sessions."
+            data-hi="महिला कम्पैनियन के रूप में रजिस्टर करें, प्रोफ़ाइल बनाएं, उपलब्धता और दरें तय करें, उपयुक्त बुकिंग स्वीकार करें और पूरी हुई संगत सेवाओं से कमाई करें।">
+            Register as a female companion, create your profile, set your availability and rates, accept suitable
+            bookings and earn money for completed companionship sessions.</p>
+          <p class="price" style="font-size:22px">Guidance fee: ₹399</p>
+          <button type="button" class="btn" style="width:100%" onclick="openPayment('Offer Girlfriend Companionship')">I
+            want to offer girlfriend service</button>
+        </article>
+      </div>
+      <p class="callout" style="margin-top:18px"
+        data-en="Important: The profile browsing and companion registration links currently lead to informational sections. Live profiles, applications, gender filters, bookings and payouts need a secure backend and admin approval before launch."
+        data-hi="महत्वपूर्ण: प्रोफ़ाइल देखने और कम्पैनियन रजिस्ट्रेशन के लिंक फिलहाल जानकारी वाले सेक्शन पर जाते हैं। लाइव प्रोफ़ाइल, आवेदन, जेंडर फ़िल्टर, बुकिंग और भुगतान शुरू करने से पहले सुरक्षित बैकएंड और एडमिन अप्रूवल जरूरी है।">
+        Important: The profile browsing and companion registration links currently lead to informational sections. Live
+        profiles, applications, gender filters, bookings and payouts need a secure backend and admin approval before
+        launch.</p>
+    </section>
+
+    <section id="experiences">
+      <h2 data-en="Choose your experience" data-hi="अपना अनुभव चुनें">Choose your experience</h2>
+      <p class="sub" data-en="Discuss the plan, duration, location and final price before confirming a booking."
+        data-hi="बुकिंग पक्की करने से पहले योजना, अवधि, स्थान और अंतिम कीमत तय करें।">Discuss the plan, duration,
+        location and final price before confirming a booking.</p>
+      <div class="grid" id="experiencePackages" aria-label="Companionship experience packages"></div>
+      <p class="small" style="text-align:center">Choose an experience to view its QR code, enter your mobile number and
+        upload the payment screenshot. The service name, mobile number and screenshot are submitted to the same payment
+        API.</p>
+    </section>
+
+    <section id="how" class="info">
+      <h2 data-en="How booking works" data-hi="बुकिंग कैसे काम करती है">How booking works</h2>
+      <div class="steps">
+        <div class="step"><b>01</b>
+          <div data-en="Choose a social experience and tell us your preferred date, time and city."
+            data-hi="सामाजिक अनुभव चुनें और अपनी पसंद की तारीख, समय और शहर बताएं।">Choose a social experience and tell
+            us your preferred date, time and city.</div>
+        </div>
+        <div class="step"><b>02</b>
+          <div data-en="Review the companion's profile, boundaries, availability and agreed price."
+            data-hi="कम्पैनियन की प्रोफ़ाइल, सीमाएं, उपलब्धता और तय कीमत देखें।">Review the companion's profile,
+            boundaries, availability and agreed price.</div>
+        </div>
+        <div class="step"><b>03</b>
+          <div data-en="Confirm the booking and pay only through the official payment instructions."
+            data-hi="बुकिंग की पुष्टि करें और केवल आधिकारिक भुगतान निर्देशों से भुगतान करें।">Confirm the booking and
+            pay only through the official payment instructions.</div>
+        </div>
+        <div class="step"><b>04</b>
+          <div data-en="Meet in a mutually agreed public place or connect online. Either person may stop at any time."
+            data-hi="आपसी सहमति से सार्वजनिक स्थान पर मिलें या ऑनलाइन जुड़ें। कोई भी व्यक्ति कभी भी बातचीत या मुलाकात रोक सकता है।">
+            Meet in a mutually agreed public place or connect online. Either person may stop at any time.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="earn">
+      <p class="callout">Guidance fee for offering boyfriend or girlfriend companionship: ₹399. This is a one-time
+        guidance/application payment, not a guarantee of approval, bookings, or earnings. Publish a clear refund policy
+        before collecting payments.</p>
+      <h2 data-en="Offer boyfriend or girlfriend companionship and earn"
+        data-hi="बॉयफ्रेंड या गर्लफ्रेंड कम्पैनियन सेवा देकर कमाएं">Offer boyfriend or girlfriend companionship and earn
+      </h2>
+      <p class="sub"
+        data-en="Men and women can apply as companions, set their own availability and rates, and earn from completed eligible bookings. Earnings depend on bookings; income is not guaranteed."
+        data-hi="पुरुष और महिलाएं कम्पैनियन के रूप में आवेदन कर सकते हैं, अपनी उपलब्धता और दरें तय कर सकते हैं और पूरी हुई योग्य बुकिंग से कमाई कर सकते हैं। कमाई बुकिंग पर निर्भर है; आय की गारंटी नहीं है।">
+        Men and women can apply as companions, set their own availability and rates, and earn from completed eligible
+        bookings. Earnings depend on bookings; income is not guaranteed.</p>
+      <div class="two-col">
+        <article class="card">
+          <span class="badge" data-en="For boyfriend companions" data-hi="बॉयफ्रेंड कम्पैनियन के लिए">For boyfriend
+            companions</span>
+          <h3 data-en="How to get started" data-hi="शुरुआत कैसे करें">How to get started</h3>
+          <ul>
+            <li data-en="Apply with your real details; you must be 18 or older."
+              data-hi="अपनी सही जानकारी से आवेदन करें; आपकी उम्र कम से कम 18 वर्ष होनी चाहिए।">Apply with your real
+              details; you must be 18 or older.</li>
+            <li data-en="Create a respectful profile with genuine photos, interests and languages."
+              data-hi="असली फोटो, रुचियों और भाषाओं के साथ सम्मानजनक प्रोफ़ाइल बनाएं।">Create a respectful profile with
+              genuine photos, interests and languages.</li>
+            <li data-en="Set your availability, preferred public meeting areas and rates."
+              data-hi="अपनी उपलब्धता, पसंदीदा सार्वजनिक मिलने की जगहें और दरें तय करें।">Set your availability,
+              preferred public meeting areas and rates.</li>
+            <li data-en="Accept only bookings you feel comfortable with; you can decline any request."
+              data-hi="केवल वही बुकिंग स्वीकार करें जिसमें आप सहज हों; किसी भी अनुरोध को मना कर सकते हैं।">Accept only
+              bookings you feel comfortable with; you can decline any request.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="badge" data-en="For girlfriend companions" data-hi="गर्लफ्रेंड कम्पैनियन के लिए">For girlfriend
+            companions</span>
+          <h3 data-en="How to get started" data-hi="शुरुआत कैसे करें">How to get started</h3>
+          <ul>
+            <li data-en="Apply with your real details; you must be 18 or older."
+              data-hi="अपनी सही जानकारी से आवेदन करें; आपकी उम्र कम से कम 18 वर्ष होनी चाहिए।">Apply with your real
+              details; you must be 18 or older.</li>
+            <li data-en="Use genuine photos and describe the friendly experiences you offer."
+              data-hi="असली फोटो इस्तेमाल करें और बताएं कि आप कौन-से दोस्ताना अनुभव देती हैं।">Use genuine photos and
+              describe the friendly experiences you offer.</li>
+            <li data-en="Set your schedule, boundaries, service area and transparent rates."
+              data-hi="अपना समय, सीमाएं, सेवा क्षेत्र और स्पष्ट दरें तय करें।">Set your schedule, boundaries, service
+              area and transparent rates.</li>
+            <li data-en="Choose public locations, share plans with a trusted person and reject unsafe requests."
+              data-hi="सार्वजनिक जगह चुनें, किसी भरोसेमंद व्यक्ति को योजना बताएं और असुरक्षित अनुरोध ठुकराएं।">Choose
+              public locations, share plans with a trusted person and reject unsafe requests.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="info" style="margin-top:18px">
+        <h3 data-en="How companions can earn" data-hi="कम्पैनियन कमाई कैसे कर सकते हैं">How companions can earn</h3>
+        <p data-en="You set an upfront rate for an agreed activity and duration. The platform may charge a clearly disclosed service fee or commission. Before accepting, check the booking details, cancellation terms, payout schedule and any applicable taxes. Never pay a fee to a customer to receive a booking."
+          data-hi="आप तय गतिविधि और अवधि के लिए पहले से दर तय करते हैं। प्लेटफॉर्म स्पष्ट रूप से बताई गई सेवा फीस या कमीशन ले सकता है। बुकिंग स्वीकार करने से पहले विवरण, रद्द करने की शर्तें, भुगतान समय और लागू टैक्स जांचें। बुकिंग पाने के लिए किसी ग्राहक को पैसे न दें।">
+          You set an upfront rate for an agreed activity and duration. The platform may charge a clearly disclosed
+          service fee or commission. Before accepting, check the booking details, cancellation terms, payout schedule
+          and any applicable taxes. Never pay a fee to a customer to receive a booking.</p>
+        <p class="callout"
+          data-en="Example only: if a completed booking is ₹1,000 and the disclosed platform commission is 15%, the companion receives ₹850 before any applicable taxes or other disclosed deductions. Actual rates and payouts must be confirmed in your agreement."
+          data-hi="केवल उदाहरण: यदि पूरी हुई बुकिंग ₹1,000 की है और प्लेटफॉर्म कमीशन 15% है, तो लागू टैक्स या अन्य घोषित कटौती से पहले कम्पैनियन को ₹850 मिलेंगे। वास्तविक दरें और भुगतान आपके समझौते में स्पष्ट होने चाहिए।">
+          Example only: if a completed booking is ₹1,000 and the disclosed platform commission is 15%, the companion
+          receives ₹850 before any applicable taxes or other disclosed deductions. Actual rates and payouts must be
+          confirmed in your agreement.</p>
+        <p><a class="btn" href="mailto:support@example.com?subject=Companion%20registration"
+            data-en="Apply as a boyfriend or girlfriend companion"
+            data-hi="बॉयफ्रेंड या गर्लफ्रेंड कम्पैनियन बनने के लिए आवेदन करें">Apply as a boyfriend or girlfriend
+            companion</a></p>
+        <p class="small" data-en="Replace this demo email with your verified business email before publishing."
+          data-hi="वेबसाइट प्रकाशित करने से पहले इस डेमो ईमेल को अपने सत्यापित व्यावसायिक ईमेल से बदलें।">Replace this
+          demo email with your verified business email before publishing.</p>
+      </div>
+    </section>
+
+    <section id="safety" class="info">
+      <h2 data-en="Safety, consent and community rules" data-hi="सुरक्षा, सहमति और समुदाय के नियम">Safety, consent and
+        community rules</h2>
+      <div class="two-col">
+        <div>
+          <h3 data-en="For customers" data-hi="ग्राहकों के लिए">For customers</h3>
+          <ul>
+            <li data-en="Book only verified adults aged 18+." data-hi="केवल सत्यापित 18+ वयस्कों को बुक करें।">Book only
+              verified adults aged 18+.</li>
+            <li data-en="Meet first in a public, well-lit place; arrange your own transport."
+              data-hi="पहली मुलाकात सार्वजनिक और रोशनी वाली जगह पर करें; अपना परिवहन खुद तय करें।">Meet first in a
+              public, well-lit place; arrange your own transport.</li>
+            <li data-en="Respect boundaries. No pressure, harassment, recording or sharing private images."
+              data-hi="सीमाओं का सम्मान करें। दबाव, उत्पीड़न, रिकॉर्डिंग या निजी तस्वीरें साझा करना मना है।">Respect
+              boundaries. No pressure, harassment, recording or sharing private images.</li>
+            <li data-en="Pay only the agreed amount using official channels; keep receipts."
+              data-hi="केवल तय राशि आधिकारिक माध्यम से दें और रसीद रखें।">Pay only the agreed amount using official
+              channels; keep receipts.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-en="For companions" data-hi="कम्पैनियन के लिए">For companions</h3>
+          <ul>
+            <li data-en="Keep your home address, passwords and sensitive personal details private."
+              data-hi="घर का पता, पासवर्ड और संवेदनशील निजी जानकारी गोपनीय रखें।">Keep your home address, passwords and
+              sensitive personal details private.</li>
+            <li data-en="Tell a trusted person where you are going and check in before and after."
+              data-hi="किसी भरोसेमंद व्यक्ति को अपनी जगह बताएं और पहले व बाद में संपर्क करें।">Tell a trusted person
+              where you are going and check in before and after.</li>
+            <li data-en="You may refuse, leave or end any booking at any time."
+              data-hi="आप किसी भी बुकिंग को मना कर सकते हैं, छोड़ सकते हैं या कभी भी समाप्त कर सकते हैं।">You may
+              refuse, leave or end any booking at any time.</li>
+            <li data-en="Report threats, coercion, stalking or suspicious payment requests immediately."
+              data-hi="धमकी, जबरदस्ती, पीछा करने या संदिग्ध भुगतान अनुरोध की तुरंत रिपोर्ट करें।">Report threats,
+              coercion, stalking or suspicious payment requests immediately.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="callout"
+        data-en="This platform is for non-sexual social companionship only. No escorting, sexual services, trafficking, exploitation, coercion, paid sexual arrangements or listings involving anyone under 18 are allowed. The platform must review reports and remove prohibited listings. If you are in immediate danger in India, call 112."
+        data-hi="यह प्लेटफॉर्म केवल गैर-यौन सामाजिक संगत के लिए है। एस्कॉर्टिंग, यौन सेवाएं, मानव तस्करी, शोषण, जबरदस्ती, भुगतान वाले यौन समझौते या 18 वर्ष से कम उम्र के किसी व्यक्ति की लिस्टिंग की अनुमति नहीं है। प्लेटफॉर्म को शिकायतों की समीक्षा कर प्रतिबंधित लिस्टिंग हटानी चाहिए। भारत में तत्काल खतरे की स्थिति में 112 पर कॉल करें।">
+        This platform is for non-sexual social companionship only. No escorting, sexual services, trafficking,
+        exploitation, coercion, paid sexual arrangements or listings involving anyone under 18 are allowed. The platform
+        must review reports and remove prohibited listings.</p>
+    </section>
+
+    <!-- <section class="info">
+      <h2 data-en="Important before launch" data-hi="लॉन्च से पहले जरूरी बातें">Important before launch</h2>
+      <p data-en="This page is a front-end template, not a functioning marketplace. Before accepting real bookings, obtain Indian legal advice on your business model, intermediary obligations, privacy and data protection, consumer terms, tax, identity verification, payment handling and the Immoral Traffic (Prevention) Act. Do not claim profiles are verified until checks are actually completed."
+        data-hi="यह पेज केवल फ्रंट-एंड टेम्पलेट है, पूरी तरह काम करने वाला मार्केटप्लेस नहीं। वास्तविक बुकिंग लेने से पहले भारतीय वकील से बिजनेस मॉडल, प्लेटफॉर्म दायित्व, गोपनीयता और डेटा सुरक्षा, उपभोक्ता शर्तों, टैक्स, पहचान सत्यापन, भुगतान और अनैतिक व्यापार (निवारण) अधिनियम पर सलाह लें। जांच पूरी होने से पहले किसी प्रोफ़ाइल को सत्यापित न बताएं।">
+        This page is a front-end template, not a functioning marketplace. Before accepting real bookings, obtain Indian
+        legal advice on your business model, intermediary obligations, privacy and data protection, consumer terms, tax,
+        identity verification, payment handling and the Immoral Traffic (Prevention) Act. Do not claim profiles are
+        verified until checks are actually completed.</p>
+    </section> -->
+  </main>
+
+  <footer>Connect Lounge · Non-sexual social companionship · Adults 18+ only · <span
+      data-en="Contact the platform for support" data-hi="सहायता के लिए प्लेटफॉर्म से संपर्क करें">Contact the platform
+      for support</span></footer>
+
+  <dialog id="payment" aria-labelledby="selected">
+    <button class="close" type="button" onclick="document.getElementById('payment').close()"
+      aria-label="Close">×</button>
+    <div class="eyebrow">PAYMENT & REQUEST</div>
+    <h2 id="selected"></h2>
+    <div class="price" id="amount"></div>
+    <img id="qrImage" src="./img/399.jpeg" alt="UPI payment QR code"
+      onerror="document.getElementById('qrError').hidden=false">
+    <p class="small" id="qrError" hidden>QR image missing. Check the configured image path.</p>
+    <a class="secondary" id="downloadQR" href="./img/399.jpeg" download>Save QR Code</a>
+    <a id="upiPayButton" class="btn upi-pay-button" href="#" role="button">
+      <span aria-hidden="true">▣</span> Pay with UPI App
+    </a>
+    <p class="small" id="upiHelp">On a phone, tap the button to open an installed UPI app such as PhonePe, Google Pay,
+      Paytm or BHIM. On a computer, scan the QR code with your phone.</p>
+    <p class="small">Verify the recipient and amount before paying. Uploading a screenshot does not confirm payment.</p>
+    <form id="paymentForm" style="text-align:left;display:grid;gap:12px">
+      <label for="mobile">Mobile number (India)</label>
+      <input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10"
+        maxlength="10" placeholder="10-digit mobile number" required>
+      <label for="paymentScreenshot">Payment screenshot (JPG, PNG or WebP, max 5 MB)</label>
+      <input id="paymentScreenshot" name="paymentScreenshot" type="file" accept="image/jpeg,image/png,image/webp"
+        required>
+      <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px"><input id="consent" type="checkbox"
+          required style="width:auto;margin-top:5px">I am at least 18, agree to be contacted about this request, and
+        understand payment is subject to manual verification.</label>
+      <button id="submitPayment" type="submit">Submit Payment Details</button>
+      <p id="paymentStatus" role="status" aria-live="polite" class="small"></p>
+    </form>
+  </dialog>
+  <style>
+    #paymentForm input:not([type=checkbox]) {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #76517c;
+      background: #140f1c;
+      color: white;
+      font: inherit
+    }
+
+    #paymentForm input[type=file] {
+      font-size: 13px
+    }
+
+    #paymentForm label {
+      font-weight: 650
+    }
+
+    .companion-box button {
+      display: block;
+      margin-top: 14px
+    }
+  </style>
+
+  <script>
+    // IMPORTANT: Set this to your real backend endpoint before deployment.
+    // The API must accept multipart/form-data fields: mobile, serviceName, paymentScreenshot.
+    const PAYMENT_API_URL = "https://razor.shivani21sharma.shop/api/payments/submit";
+
+    // IMPORTANT: Replace this placeholder with the UPI ID that receives payments.
+    // Example format: merchantname@bank
+    const UPI_ID = "rzpshivani21sharma621362.rzp@ypbiz";
+    const UPI_MERCHANT_NAME = "Connect Lounge";
+
+    const REQUESTS = {
+      "Offer Boyfriend Companionship": { price: 399, qr: "./img/399.jpeg" },
+      "Offer Girlfriend Companionship": { price: 399, qr: "./img/399.jpeg" },
+      "Rent a Boyfriend": { price: 999, qr: "./img/999.jpeg" }, // Example rental request fee
+      "Rent a Girlfriend": { price: 999, qr: "./img/999.jpeg" }, // Example rental request fee
+      "Real Meet / Conversation": { price: 999, qr: "./img/999.jpeg" },
+      "Movie / Public Event": { price: 399, qr: "./img/399.jpeg" },
+      "Online Video Conversation": { price: 199, qr: "./img/199.jpeg" },
+      "Voice Conversation": { price: 49, qr: "./img/49.jpeg" }
+    };
+    const payment = document.getElementById("payment");
+    let activeService = "";
+
+    const experiencePackages = [
+      { name: "Real Meet / Conversation", icon: "☕", desc: "A friendly conversation at a mutually agreed public café. Confirm duration and location first." },
+      { name: "Movie / Public Event", icon: "🎬", desc: "Enjoy a movie or public event together. Tickets and travel costs should be agreed separately." },
+      { name: "Online Video Conversation", icon: "📹", desc: "A friendly online video conversation at an agreed time." },
+      { name: "Voice Conversation", icon: "📞", desc: "A relaxed voice call for the agreed duration." }
+    ];
+    const experienceGrid = document.getElementById("experiencePackages");
+    experiencePackages.forEach(item => {
+      const config = REQUESTS[item.name];
+      const card = document.createElement("article");
+      card.className = "card";
+      const icon = document.createElement("div"); icon.className = "icon"; icon.textContent = item.icon;
+      const title = document.createElement("h3"); title.textContent = item.name;
+      const desc = document.createElement("p"); desc.className = "muted"; desc.textContent = item.desc;
+      const price = document.createElement("div"); price.className = "price";
+      price.textContent = "₹" + config.price.toLocaleString("en-IN");
+      const button = document.createElement("button"); button.type = "button";
+      button.textContent = "Book Now";
+      button.addEventListener("click", () => openPayment(item.name));
+      card.append(icon, title, desc, price, button);
+      experienceGrid.append(card);
+    });
+    function openPayment(serviceName) {
+      const config = REQUESTS[serviceName];
+      if (!config) return;
+      activeService = serviceName;
+      document.getElementById("paymentForm").reset();
+      document.getElementById("paymentStatus").textContent = "";
+      document.getElementById("selected").textContent = serviceName;
+      document.getElementById("amount").textContent = "₹" + config.price.toLocaleString("en-IN");
+      document.getElementById("qrImage").src = config.qr;
+      document.getElementById("qrError").hidden = true;
+      document.getElementById("downloadQR").href = config.qr;
+
+      // Create a UPI deep link with the selected service and exact amount.
+      // Compatible phones can pass this link to an installed UPI app.
+      const upiParams = new URLSearchParams({
+        pa: UPI_ID,
+        pn: UPI_MERCHANT_NAME,
+        am: String(config.price),
+        cu: "INR",
+        tn: "Connect Lounge - " + "service"
+      });
+      const upiPayButton = document.getElementById("upiPayButton");
+      upiPayButton.href = "upi://pay?" + upiParams.toString();
+      upiPayButton.setAttribute("aria-label", `Pay ₹${config.price} for ${serviceName} using a UPI app`);
+      document.getElementById("upiHelp").textContent =
+        UPI_ID === "rzpshivani21sharma621362.rzp@ypbiz"
+          ? "Set your real UPI ID in the UPI_ID constant before accepting payments."
+          : "On a phone, tap Pay with UPI App to open an installed UPI app. On a computer, scan the QR code with your phone.";
+
+      payment.showModal();
+    }
+
+    // Keep the UPI app launch as a direct user click. This is required by many browsers.
+    document.getElementById("upiPayButton").addEventListener("click", (event) => {
+      if (!UPI_ID || UPI_ID === "YOUR_UPI_ID@BANK" || !UPI_ID.includes("@")) {
+        event.preventDefault();
+        document.getElementById("upiHelp").textContent =
+          "UPI payment is not configured yet. Replace YOUR_UPI_ID@BANK with your real UPI ID in the frontend code.";
+      }
+    });
+
+    document.getElementById("paymentForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = document.getElementById("paymentStatus");
+      const button = document.getElementById("submitPayment");
+      const mobile = document.getElementById("mobile").value.trim();
+      const screenshot = document.getElementById("paymentScreenshot").files[0];
+      if (!/^[6-9]\d{9}$/.test(mobile)) { status.textContent = "Enter a valid 10-digit Indian mobile number."; return }
+      if (!screenshot || !["image/jpeg", "image/png", "image/webp"].includes(screenshot.type) || screenshot.size > 5 * 1024 * 1024) { status.textContent = "Upload a JPG, PNG or WebP screenshot under 5 MB."; return }
+      if (!PAYMENT_API_URL) { status.textContent = "API endpoint not configured. Add your POST API URL in PAYMENT_API_URL before submitting."; return }
+      const formData = new FormData();
+      formData.append("mobile", mobile);
+      formData.append("serviceName", activeService);
+      formData.append("paymentScreenshot", screenshot, screenshot.name);
+      button.disabled = true;
+      status.textContent = "Submitting request...";
+      try {
+        const response = await fetch(PAYMENT_API_URL, { method: "POST", body: formData });
+        if (!response.ok) throw new Error("Server returned " + response.status);
+        status.textContent = "Details submitted successfully. Your payment is pending verification.";
+        document.getElementById("paymentForm").reset();
+      } catch (error) { status.textContent = "Could not submit: " + error.message + ". Please try again." }
+      finally { button.disabled = false }
+    });
+    document.getElementById("qrImage").addEventListener("error", () => {
+      const error = document.getElementById("qrError");
+      error.hidden = false;
+      error.textContent = "QR image is not available. Add the correct QR image for this amount in the img folder.";
+    });
+    payment.addEventListener("click", e => { if (e.target === payment) payment.close() });
+
+    // Google Translate translates all visible page content, including headings,
+    // instructions, cards, safety guidance and footer. A production deployment
+    // should review translation quality for legal/safety wording.
+    function googleTranslateInit() {
+      if (!window.google || !google.translate) return;
+      new google.translate.TranslateElement({
+        pageLanguage: "en",
+        includedLanguages: "as,bn,brx,doi,gu,hi,kn,ks,kok,mai,ml,mni-Mtei,mr,ne,or,pa,sa,sat,sd,ta,te,ur",
+        autoDisplay: false
+      }, "google_translate_element");
+      const saved = getSavedLanguage();
+      if (saved !== "en") setTimeout(() => applyGoogleLanguage(saved), 700);
+    }
+    function getSavedLanguage() {
+      try { return localStorage.getItem("connectLoungeLanguage") || "en" } catch (e) { return "en" }
+    }
+    function applyGoogleLanguage(lang) {
+      const combo = document.querySelector("#google_translate_element select.goog-te-combo");
+      if (!combo) { setTimeout(() => applyGoogleLanguage(lang), 300); return }
+      combo.value = lang;
+      combo.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    function changeLanguage(lang) {
+      try { localStorage.setItem("connectLoungeLanguage", lang) } catch (e) { }
+      if (lang === "en") {
+        // Reset Google Translate by clearing its cookie and reloading the page.
+        document.cookie = " googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=" + location.hostname + "; path=/";
+        location.reload();
+        return;
+      }
+      applyGoogleLanguage(lang);
+    }
+    document.getElementById("languageSelect").value = getSavedLanguage();
+    window.googleTranslateElementInit = googleTranslateInit;
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>
